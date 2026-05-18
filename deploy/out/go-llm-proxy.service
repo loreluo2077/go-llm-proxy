@@ -1,0 +1,20 @@
+[Unit]
+Description=go-llm-proxy
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/go-llm-proxy -config /etc/go-llm-proxy/config.yaml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/go-llm-proxy
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
